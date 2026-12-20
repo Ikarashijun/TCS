@@ -1,29 +1,22 @@
-import Box from "@mui/material/Box";
-import Paper from "@mui/material/Paper";
-import Stack from "@mui/material/Stack";
-import { styled } from "@mui/material/styles";
+import { Stack, Typography } from "@mui/material";
+import IdeaCard from "./IdeaCard";
 
-const Item = styled(Paper)(({ theme }) => ({
-  backgroundColor: "#fff",
-  ...theme.typography.body2,
-  padding: theme.spacing(1),
-  textAlign: "center",
-  color: (theme.vars ?? theme).palette.text.secondary,
-  ...theme.applyStyles("dark", {
-    backgroundColor: "#1A2027",
-  }),
-}));
-
-export function IdeaList() {
-  //ideasテーブルにまだ何もなければ、「まだ投稿されていません」を出力
+function IdeaList({ ideas, onOpenSync }) {
+  if (ideas.length === 0) {
+    return (
+      <Typography variant="body2" color="text.secondary">
+        アイディアがまだ登録されていません。
+      </Typography>
+    );
+  }
 
   return (
-    <Box sx={{ width: "100%" }}>
-      <Stack spacing={2}>
-        <Item>ここにideasを配置する</Item>
-        <Item>ここにideasを配置する</Item>
-        <Item>ここにideasを配置する</Item>
-      </Stack>
-    </Box>
+    <Stack spacing={2}>
+      {ideas.map((idea) => (
+        <IdeaCard key={idea.id} idea={idea} onOpenSync={onOpenSync} />
+      ))}
+    </Stack>
   );
 }
+
+export default IdeaList;
